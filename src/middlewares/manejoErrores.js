@@ -21,6 +21,9 @@ export function manejoErrores(err, req, res, next) {
   }
   if (err.code === "P2003") return res.status(409).json({ error: "El registro está relacionado con otros datos." });
   if (err.code === "P2025") return res.status(404).json({ error: "Registro no encontrado." });
+  if (["ETIMEDOUT", "P1001", "P1017", "P2028"].includes(err.code)) {
+    return res.status(503).json({ error: "La base de datos se está activando. Intenta nuevamente en unos segundos." });
+  }
 
   console.error(err);
   res.status(500).json({ error: "Error interno del servidor." });

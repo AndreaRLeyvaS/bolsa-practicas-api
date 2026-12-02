@@ -2,6 +2,21 @@ import { prisma } from "../lib/prisma.js";
 import { RepositoryBase } from "./RepositoryBase.js";
 
 const CON_PERFIL = { estudiante: true, empresa: true };
+const CODIGOS_TRANSITORIOS = new Set(["ETIMEDOUT", "P1001", "P1017", "P2028"]);
+
+async function reintentarLectura(operacion) {
+  let ultimoError;
+  for (let intento = 0; intento < 3; intento += 1) {
+    try {
+      return await operacion();
+    } catch (error) {
+      ultimoError = error;
+      if (!CODIGOS_TRANSITORIOS.has(error?.code) || intento === 2) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 1500 * (intento + 1)));
+    }
+  }
+  throw ultimoError;
+}
 
 class UsuarioRepository extends RepositoryBase {
   constructor() {
@@ -9,7 +24,7 @@ class UsuarioRepository extends RepositoryBase {
   }
 
   findByCorreo(correo) {
-    return this.modelo.findUnique({ where: { correo }, include: CON_PERFIL });
+    return reintentarLectura(() => this.modelo.findUnique({ where: { correo }, include: CON_PERFIL }));
   }
 
   findByIdConPerfil(id) {
@@ -17,7 +32,7 @@ class UsuarioRepository extends RepositoryBase {
   }
 
   async existeRuc(ruc) {
-    const empresa = await prisma.empresa.findUnique({ where: { ruc }, select: { id: true } });
+    const empresa = await reintentarLectura(() => prisma.empresa.findUnique({ where: { ruc }, select: { id: true } }));
     return Boolean(empresa);
   }
 
