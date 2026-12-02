@@ -1,0 +1,114 @@
+### Pruebas de la HU-1 con la extensión REST Client (Huachao Mao) de VS Code.
+### Haz clic en "Send Request" encima de cada petición.
+
+@api = http://localhost:3000/api
+# @api = https://TU-API.onrender.com/api
+
+### Salud
+GET {{api}}/salud
+
+### Catálogos para los formularios
+GET {{api}}/catalogos
+
+### Registro de estudiante -> 201
+# @name registroEst
+POST {{api}}/auth/registro/estudiante
+Content-Type: application/json
+
+{
+  "nombres": "Juan",
+  "apellidos": "Pérez García",
+  "correo": "20231234@aloe.ulima.edu.pe",
+  "carrera": "sistemas",
+  "ciclo": 7,
+  "password": "Clave1234",
+  "confirmarPassword": "Clave1234"
+}
+
+### Registro de estudiante con errores -> 400 con errores por campo
+POST {{api}}/auth/registro/estudiante
+Content-Type: application/json
+
+{
+  "nombres": "J",
+  "correo": "juan@gmail.com",
+  "carrera": "medicina",
+  "ciclo": 20,
+  "password": "123"
+}
+
+### Registro repetido -> 409
+POST {{api}}/auth/registro/estudiante
+Content-Type: application/json
+
+{
+  "nombres": "Juan", "apellidos": "Pérez", "correo": "20231234@aloe.ulima.edu.pe",
+  "carrera": "sistemas", "ciclo": 7, "password": "Clave1234"
+}
+
+### Registro de empresa -> 201
+POST {{api}}/auth/registro/empresa
+Content-Type: application/json
+
+{
+  "razonSocial": "Tech Lima S.A.C.",
+  "ruc": "20601234567",
+  "sector": "Tecnología",
+  "tamano": "De 11 a 50 colaboradores",
+  "correo": "rrhh@techlima.pe",
+  "telefono": "(01) 555 1234",
+  "password": "Clave1234"
+}
+
+### Login estudiante (cuenta del seed) -> 200 { token, usuario }
+# @name login
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "correo": "mariana.quispe@aloe.ulima.edu.pe", "password": "Clave1234" }
+
+### Guardar el token de la respuesta anterior
+@token = {{login.response.body.token}}
+
+### Login con contraseña incorrecta -> 401 con intentosRestantes (al 5.º: 423)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "correo": "mariana.quispe@aloe.ulima.edu.pe", "password": "Incorrecta1" }
+
+### Login de cuenta bloqueada por el admin -> 403
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "correo": "bloqueado@aloe.ulima.edu.pe", "password": "Clave1234" }
+
+### Usuario de la sesión -> 200
+GET {{api}}/auth/me
+Authorization: Bearer {{token}}
+
+### Sin token -> 401
+GET {{api}}/auth/me
+
+### Cambio de contraseña -> 204
+PUT {{api}}/auth/password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "passwordActual": "Clave1234", "passwordNueva": "Nueva1234", "confirmarPassword": "Nueva1234" }
+
+### Solicitar recuperación -> 200 (con tokenSimulado si SIMULAR_CORREO=true)
+# @name recuperar
+POST {{api}}/auth/recuperar
+Content-Type: application/json
+
+{ "correo": "mariana.quispe@aloe.ulima.edu.pe" }
+
+### Restablecer con el token simulado -> 204
+POST {{api}}/auth/restablecer
+Content-Type: application/json
+
+{ "token": "{{recuperar.response.body.tokenSimulado}}", "passwordNueva": "Clave1234", "confirmarPassword": "Clave1234" }
+
+### Cerrar sesión -> 204
+POST {{api}}/auth/logout
+Authorization: Bearer {{token}}

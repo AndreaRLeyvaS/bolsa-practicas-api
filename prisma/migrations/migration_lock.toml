@@ -1,0 +1,2 @@
+# Archivo de control de Prisma. No editar manualmente.
+provider = "postgresql"

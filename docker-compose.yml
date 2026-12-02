@@ -1,0 +1,17 @@
+# Base de datos local para desarrollo (igual que en la semana 11).
+# Levantar:  docker compose up -d
+# Consola:   docker compose exec db psql -U postgres -d bolsa_practicas
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secreto
+      POSTGRES_DB: bolsa_practicas
+    ports:
+      - "5433:5432"   # 5433 en tu PC para no chocar con un PostgreSQL instalado
+    volumes:
+      - datos:/var/lib/postgresql
+
+volumes:
+  datos:

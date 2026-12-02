@@ -1,0 +1,39 @@
+### HU-4 · Catálogo y guardadas
+@api = http://localhost:3000/api
+
+### Catálogo como visitante, con filtros y orden -> 200 { items, total, totalPaginas, facetas }
+GET {{api}}/catalogo?carreras=sistemas&modalidad=HIBRIDO,REMOTO&subvencionMin=1500&orden=cierre&pagina=1&porPagina=5
+
+### Búsqueda por texto
+GET {{api}}/catalogo?q=datos
+
+### Números para la página de inicio
+GET {{api}}/catalogo/resumen
+
+### Detalle -> 200 (borrador o inexistente -> 404)
+GET {{api}}/catalogo/1
+
+# @name login
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "correo": "mariana.quispe@aloe.ulima.edu.pe", "password": "Clave1234" }
+
+###
+@token = {{login.response.body.token}}
+
+### Catálogo con sesión: marca "guardada" y "postulacion"
+GET {{api}}/catalogo?carreras=sistemas
+Authorization: Bearer {{token}}
+
+### Guardar -> 204 (repetirlo no es error)
+PUT {{api}}/guardadas/2
+Authorization: Bearer {{token}}
+
+### Mis guardadas -> 200
+GET {{api}}/guardadas
+Authorization: Bearer {{token}}
+
+### Quitar -> 204
+DELETE {{api}}/guardadas/2
+Authorization: Bearer {{token}}

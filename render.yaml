@@ -1,0 +1,29 @@
+# Blueprint de Render: crea una API y su PostgreSQL sin Azure ni Vercel.
+# Después del primer despliegue ejecuta `npx prisma db seed` UNA sola vez
+# usando la External Database URL de la base en tu computadora.
+services:
+  - type: web
+    name: bolsa-practicas-api
+    runtime: node
+    buildCommand: npm install && npx prisma generate && npx prisma migrate deploy
+    startCommand: npm start
+    healthCheckPath: /api/salud
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bolsa-practicas-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRA
+        value: 8h
+      - key: SIMULAR_CORREO
+        value: "true"
+      - key: CORS_ORIGINS
+        # Cámbialo, después de publicar el front, por https://TU-USUARIO.github.io
+        value: http://localhost:5173
+
+databases:
+  - name: bolsa-practicas-db
+    databaseName: bolsa_practicas
+    user: bolsa_practicas

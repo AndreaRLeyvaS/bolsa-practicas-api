@@ -1,0 +1,68 @@
+### HU-3 · Empresa y convocatorias
+@api = http://localhost:3000/api
+
+# @name login
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "correo": "seleccion@andesperu.com.pe", "password": "Clave1234" }
+
+###
+@token = {{login.response.body.token}}
+
+### Perfil de mi empresa -> 200
+GET {{api}}/empresas/me
+Authorization: Bearer {{token}}
+
+### Editar perfil -> 200
+PUT {{api}}/empresas/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "razonSocial": "Consultora Andes Perú S.A.C.", "sector": "Consultora", "tamano": "De 51 a 200 colaboradores",
+  "telefono": "(01) 415 8820", "distrito": "San Isidro", "sitioWeb": "https://andesperu.example.com", "logoUrl": null,
+  "descripcion": "Consultora peruana especializada en transformación digital, procesos y analítica."
+}
+
+### Ficha pública (sin token) -> 200
+GET {{api}}/empresas/1
+
+### Mis convocatorias con filtro -> 200
+GET {{api}}/empresas/me/convocatorias?estado=PUBLICADA&q=practicante
+Authorization: Bearer {{token}}
+
+### Crear convocatoria como borrador -> 201
+# @name nueva
+POST {{api}}/convocatorias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "puesto": "Practicante de Ciberseguridad", "descripcion": "Apoyarás al equipo de seguridad en la revisión de vulnerabilidades y políticas.",
+  "funciones": ["Revisar alertas", "Documentar incidentes"], "carreras": ["sistemas"], "cicloMinimo": 7,
+  "habilidades": ["Redes", "Linux"], "modalidad": "HIBRIDO", "jornada": "MEDIO_TIEMPO", "distrito": "San Isidro",
+  "subvencion": 1800, "duracionMeses": 6, "vacantes": 1, "fechaCierre": "2027-03-31"
+}
+
+### Publicar -> 200 (409 si la transición no es válida)
+PATCH {{api}}/convocatorias/{{nueva.response.body.id}}/estado
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "estado": "PUBLICADA" }
+
+### Duplicar como borrador -> 201
+POST {{api}}/convocatorias/{{nueva.response.body.id}}/duplicar
+Authorization: Bearer {{token}}
+
+### Cerrar -> 200
+PATCH {{api}}/convocatorias/{{nueva.response.body.id}}/estado
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "estado": "CERRADA" }
+
+### Eliminar una publicada/cerrada -> 409 (solo borradores)
+DELETE {{api}}/convocatorias/{{nueva.response.body.id}}
+Authorization: Bearer {{token}}

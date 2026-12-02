@@ -1,0 +1,64 @@
+### HU-2 · Perfil del estudiante (REST Client)
+@api = http://localhost:3000/api
+
+# @name login
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "correo": "mariana.quispe@aloe.ulima.edu.pe", "password": "Clave1234" }
+
+###
+@token = {{login.response.body.token}}
+
+### Mi perfil (incluye completitud) -> 200
+GET {{api}}/estudiantes/me
+Authorization: Bearer {{token}}
+
+### Editar datos personales -> 200 (400 si algo está mal)
+PUT {{api}}/estudiantes/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nombres": "Mariana", "apellidos": "Quispe Torres", "carrera": "sistemas", "ciclo": 8,
+  "telefono": "987 654 321", "distrito": "Santiago de Surco",
+  "resumen": "Estudiante de Ingeniería de Sistemas con interés en desarrollo web y datos.",
+  "linkedin": "https://www.linkedin.com/in/mariana-quispe-demo", "github": null, "portafolio": null, "fotoUrl": null
+}
+
+### Agregar habilidad -> 201 (409 si ya existe)
+# @name habilidad
+POST {{api}}/estudiantes/me/habilidades
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nombre": "Docker", "nivel": "BASICO" }
+
+### Editar habilidad -> 200
+PUT {{api}}/estudiantes/me/habilidades/{{habilidad.response.body.id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nombre": "Docker", "nivel": "INTERMEDIO" }
+
+### Eliminar habilidad -> 204
+DELETE {{api}}/estudiantes/me/habilidades/{{habilidad.response.body.id}}
+Authorization: Bearer {{token}}
+
+### Agregar experiencia (fechaFin vacía = actual) -> 201
+POST {{api}}/estudiantes/me/experiencias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "cargo": "Tutora de programación", "organizacion": "Academia Code", "fechaInicio": "2025-01-15", "fechaFin": null, "descripcion": "Clases de JavaScript." }
+
+### Experiencia con fechas al revés -> 400
+POST {{api}}/estudiantes/me/experiencias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "cargo": "X", "organizacion": "Y", "fechaInicio": "2025-05-01", "fechaFin": "2024-01-01" }
+
+### Vista pública (la ve una empresa) -> 200 / sin token -> 401
+GET {{api}}/estudiantes/1
+Authorization: Bearer {{token}}

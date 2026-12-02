@@ -1,0 +1,73 @@
+### HU-5 · Postulaciones
+@api = http://localhost:3000/api
+
+# @name est
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "correo": "andres.paredes@aloe.ulima.edu.pe", "password": "Clave1234" }
+
+###
+@tokenEst = {{est.response.body.token}}
+
+### Resumen previo (perfil que se enviará + advertencias) -> 200
+GET {{api}}/postulaciones/previa/5
+Authorization: Bearer {{tokenEst}}
+
+### Postular -> 201 (repetir -> 409, convocatoria vencida -> 400)
+# @name post
+POST {{api}}/postulaciones
+Authorization: Bearer {{tokenEst}}
+Content-Type: application/json
+
+{ "convocatoriaId": 5, "mensaje": "Me interesa el área de datos." }
+
+### Mis postulaciones (filtro opcional por estado) -> 200 { items, conteo }
+GET {{api}}/postulaciones/mias?estado=RECIBIDA
+Authorization: Bearer {{tokenEst}}
+
+### Detalle con historial (sin notas internas) -> 200
+GET {{api}}/postulaciones/{{post.response.body.id}}
+Authorization: Bearer {{tokenEst}}
+
+# @name emp
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "correo": "practicas@bancomaritimo.pe", "password": "Clave1234" }
+
+###
+@tokenEmp = {{emp.response.body.token}}
+
+### Bandeja de la convocatoria (filtros, búsqueda, orden) -> 200
+GET {{api}}/convocatorias/5/postulaciones?orden=recientes
+Authorization: Bearer {{tokenEmp}}
+
+### Cambiar estado de una -> 200 { actualizadas, omitidas }
+PATCH {{api}}/postulaciones/{{post.response.body.id}}/estado
+Authorization: Bearer {{tokenEmp}}
+Content-Type: application/json
+
+{ "estado": "EN_REVISION" }
+
+### Cambiar estado en lote -> 200
+PATCH {{api}}/postulaciones/estado
+Authorization: Bearer {{tokenEmp}}
+Content-Type: application/json
+
+{ "ids": [{{post.response.body.id}}], "estado": "ACEPTADA", "comentario": "Felicitaciones" }
+
+### Nota interna (el estudiante no la ve) -> 201
+POST {{api}}/postulaciones/{{post.response.body.id}}/notas
+Authorization: Bearer {{tokenEmp}}
+Content-Type: application/json
+
+{ "texto": "Buen perfil, coordinar entrevista." }
+
+### Detalle visto por la empresa (con perfil y notas) -> 200
+GET {{api}}/postulaciones/{{post.response.body.id}}
+Authorization: Bearer {{tokenEmp}}
+
+### Retirar (estudiante; ya aceptada -> 409)
+PATCH {{api}}/postulaciones/{{post.response.body.id}}/retirar
+Authorization: Bearer {{tokenEst}}

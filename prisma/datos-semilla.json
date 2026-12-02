@@ -1,0 +1,1426 @@
+{
+  "_comentario": "Datos semilla del grupo (contrato de datos v1). Fechas relativas a hoy: diasParaCierre, haceDias. Contraseña de todas las cuentas: Clave1234 (admin: Admin1234).",
+  "admin": {
+    "correo": "admin@practicalima.pe"
+  },
+  "empresas": [
+    {
+      "clave": "andes",
+      "correo": "seleccion@andesperu.com.pe",
+      "razonSocial": "Consultora Andes Perú S.A.C.",
+      "ruc": "20548712936",
+      "sector": "Consultora",
+      "tamano": "De 51 a 200 colaboradores",
+      "telefono": "(01) 415 8820",
+      "distrito": "San Isidro",
+      "sitioWeb": "https://andesperu.example.com",
+      "descripcion": "Consultora peruana especializada en transformación digital, procesos y analítica para empresas medianas y grandes. Formamos practicantes con mentoría semanal y proyectos reales."
+    },
+    {
+      "clave": "maritimo",
+      "correo": "practicas@bancomaritimo.pe",
+      "razonSocial": "Banco Marítimo del Sur S.A.",
+      "ruc": "20100047218",
+      "sector": "Banca y finanzas",
+      "tamano": "Más de 200 colaboradores",
+      "telefono": "(01) 611 2000",
+      "distrito": "Miraflores",
+      "sitioWeb": "https://bancomaritimo.example.com",
+      "descripcion": "Banco con presencia nacional enfocado en banca de personas y pymes. Nuestro programa de prácticas rota por áreas de datos, riesgos y experiencia de cliente."
+    },
+    {
+      "clave": "nexolink",
+      "correo": "talento@nexolink.pe",
+      "razonSocial": "Nexolink Telecom S.A.C.",
+      "ruc": "20601234511",
+      "sector": "Telecomunicaciones",
+      "tamano": "De 51 a 200 colaboradores",
+      "telefono": "(01) 700 4455",
+      "distrito": "San Isidro",
+      "sitioWeb": null,
+      "descripcion": "Operador de servicios de conectividad para empresas. Buscamos talento joven para soporte, redes y operaciones de red."
+    },
+    {
+      "clave": "vilcanota",
+      "correo": "rrhh@vilcanota.dev",
+      "razonSocial": "Software Vilcanota S.A.C.",
+      "ruc": "20605566771",
+      "sector": "Tecnología",
+      "tamano": "De 11 a 50 colaboradores",
+      "telefono": "(01) 480 1122",
+      "distrito": "Miraflores",
+      "sitioWeb": "https://vilcanota.example.com",
+      "descripcion": "Estudio de software que construye productos web y móviles para startups de la región. Trabajamos con React, Node.js y la nube."
+    },
+    {
+      "clave": "terravista",
+      "correo": "seleccion@terravista.pe",
+      "razonSocial": "Retail Terravista S.A.",
+      "ruc": "20512345678",
+      "sector": "Retail",
+      "tamano": "Más de 200 colaboradores",
+      "telefono": "(01) 513 9000",
+      "distrito": "Santiago de Surco",
+      "sitioWeb": null,
+      "descripcion": "Cadena de tiendas por departamento con más de 40 locales en el país. Practicantes en inteligencia comercial, marketing y operaciones."
+    },
+    {
+      "clave": "illariy",
+      "correo": "practicas@illariy.com.pe",
+      "razonSocial": "Minera Illariy S.A.A.",
+      "ruc": "20498765432",
+      "sector": "Minería y energía",
+      "tamano": "Más de 200 colaboradores",
+      "telefono": "(01) 215 7700",
+      "distrito": "San Isidro",
+      "sitioWeb": null,
+      "descripcion": "Empresa minera con operaciones en la sierra central. Nuestras prácticas corporativas se desarrollan en la sede de Lima."
+    },
+    {
+      "clave": "huascaran",
+      "correo": "talento@saludhuascaran.pe",
+      "razonSocial": "Salud Huascarán S.A.C.",
+      "ruc": "20609876543",
+      "sector": "Salud",
+      "tamano": "De 51 a 200 colaboradores",
+      "telefono": "(01) 330 2211",
+      "distrito": "Jesús María",
+      "sitioWeb": null,
+      "descripcion": "Red de clínicas ambulatorias. Buscamos practicantes para calidad de software, administración y comunicaciones."
+    },
+    {
+      "clave": "pacifico",
+      "correo": "practicas@consumopacifico.pe",
+      "razonSocial": "Consumo Pacífico S.A.",
+      "ruc": "20431122334",
+      "sector": "Consumo masivo",
+      "tamano": "Más de 200 colaboradores",
+      "telefono": "(01) 617 3000",
+      "distrito": "La Molina",
+      "sitioWeb": "https://consumopacifico.example.com",
+      "descripcion": null
+    }
+  ],
+  "estudiantes": [
+    {
+      "clave": "mariana",
+      "correo": "mariana.quispe@aloe.ulima.edu.pe",
+      "nombres": "Mariana",
+      "apellidos": "Quispe Torres",
+      "carrera": "sistemas",
+      "ciclo": 8,
+      "telefono": "987 654 321",
+      "distrito": "Santiago de Surco",
+      "fotoUrl": "https://i.pravatar.cc/240?img=47",
+      "resumen": "Estudiante de Ingeniería de Sistemas con interés en desarrollo web y datos. He construido proyectos con React y Node.js y me gusta trabajar en equipo.",
+      "linkedin": "https://www.linkedin.com/in/mariana-quispe-demo",
+      "github": "https://github.com/mariana-quispe-demo",
+      "portafolio": null,
+      "habilidades": [
+        {
+          "nombre": "JavaScript",
+          "nivel": "AVANZADO"
+        },
+        {
+          "nombre": "React",
+          "nivel": "INTERMEDIO"
+        },
+        {
+          "nombre": "SQL",
+          "nivel": "INTERMEDIO"
+        },
+        {
+          "nombre": "Git",
+          "nivel": "INTERMEDIO"
+        },
+        {
+          "nombre": "Python",
+          "nivel": "BASICO"
+        }
+      ],
+      "experiencias": [
+        {
+          "cargo": "Asistente de laboratorio",
+          "organizacion": "Universidad de Lima",
+          "inicio": "2025-08",
+          "fin": null,
+          "descripcion": "Apoyo a estudiantes en los laboratorios de programación."
+        },
+        {
+          "cargo": "Desarrolladora freelance",
+          "organizacion": "Proyectos independientes",
+          "inicio": "2024-03",
+          "fin": "2025-02",
+          "descripcion": "Sitios web para pequeños negocios con React."
+        }
+      ]
+    },
+    {
+      "clave": "diego",
+      "correo": "diego.ramirez@aloe.ulima.edu.pe",
+      "nombres": "Diego",
+      "apellidos": "Ramírez Salas",
+      "carrera": "industrial",
+      "ciclo": 7,
+      "telefono": "986 111 222",
+      "distrito": "San Borja",
+      "fotoUrl": null,
+      "resumen": "Estudiante de Ingeniería Industrial orientado a procesos, mejora continua y análisis de datos operativos.",
+      "linkedin": "https://www.linkedin.com/in/diego-ramirez-demo",
+      "github": null,
+      "portafolio": null,
+      "habilidades": [
+        {
+          "nombre": "Excel",
+          "nivel": "AVANZADO"
+        },
+        {
+          "nombre": "Power BI",
+          "nivel": "INTERMEDIO"
+        },
+        {
+          "nombre": "BPMN",
+          "nivel": "INTERMEDIO"
+        }
+      ],
+      "experiencias": [
+        {
+          "cargo": "Practicante de verano",
+          "organizacion": "Retail Terravista S.A.",
+          "inicio": "2025-01",
+          "fin": "2025-03",
+          "descripcion": "Levantamiento de procesos en almacén."
+        }
+      ]
+    },
+    {
+      "clave": "valeria",
+      "correo": "valeria.chavez@aloe.ulima.edu.pe",
+      "nombres": "Valeria",
+      "apellidos": "Chávez Rojas",
+      "carrera": "marketing",
+      "ciclo": 9,
+      "telefono": "985 333 444",
+      "distrito": "Miraflores",
+      "fotoUrl": "https://i.pravatar.cc/240?img=32",
+      "resumen": "Estudiante de Marketing con experiencia en contenido para redes sociales y campañas digitales para marcas locales.",
+      "linkedin": null,
+      "github": null,
+      "portafolio": "https://valeria-portafolio.example.com",
+      "habilidades": [
+        {
+          "nombre": "Redes sociales",
+          "nivel": "AVANZADO"
+        },
+        {
+          "nombre": "Canva",
+          "nivel": "AVANZADO"
+        },
+        {
+          "nombre": "Google Analytics",
+          "nivel": "INTERMEDIO"
+        }
+      ],
+      "experiencias": [
+        {
+          "cargo": "Community manager",
+          "organizacion": "Café Altura",
+          "inicio": "2024-06",
+          "fin": null,
+          "descripcion": "Gestión de redes y campañas pagadas."
+        }
+      ]
+    },
+    {
+      "clave": "andres",
+      "correo": "andres.paredes@aloe.ulima.edu.pe",
+      "nombres": "Andrés",
+      "apellidos": "Paredes León",
+      "carrera": "sistemas",
+      "ciclo": 6,
+      "telefono": null,
+      "distrito": null,
+      "fotoUrl": null,
+      "resumen": null,
+      "linkedin": null,
+      "github": "https://github.com/andres-paredes-demo",
+      "portafolio": null,
+      "habilidades": [
+        {
+          "nombre": "JavaScript",
+          "nivel": "INTERMEDIO"
+        },
+        {
+          "nombre": "CSS",
+          "nivel": "INTERMEDIO"
+        }
+      ],
+      "experiencias": []
+    },
+    {
+      "clave": "camila",
+      "correo": "camila.flores@aloe.ulima.edu.pe",
+      "nombres": "Camila",
+      "apellidos": "Flores Huamán",
+      "carrera": "administracion",
+      "ciclo": 8,
+      "telefono": "984 555 666",
+      "distrito": "Lince",
+      "fotoUrl": null,
+      "resumen": "Estudiante de Administración con interés en operaciones y experiencia de cliente.",
+      "linkedin": "https://www.linkedin.com/in/camila-flores-demo",
+      "github": null,
+      "portafolio": null,
+      "habilidades": [
+        {
+          "nombre": "Excel",
+          "nivel": "INTERMEDIO"
+        },
+        {
+          "nombre": "Comunicación",
+          "nivel": "AVANZADO"
+        },
+        {
+          "nombre": "Logística",
+          "nivel": "BASICO"
+        }
+      ],
+      "experiencias": [
+        {
+          "cargo": "Asistente administrativa",
+          "organizacion": "Clínica San Gabriel",
+          "inicio": "2024-01",
+          "fin": "2024-12",
+          "descripcion": "Gestión de citas y reportes."
+        }
+      ]
+    },
+    {
+      "clave": "jorge",
+      "correo": "jorge.mendoza@aloe.ulima.edu.pe",
+      "nombres": "Jorge",
+      "apellidos": "Mendoza Vargas",
+      "carrera": "economia",
+      "ciclo": 10,
+      "telefono": "983 777 888",
+      "distrito": "San Isidro",
+      "fotoUrl": "https://i.pravatar.cc/240?img=12",
+      "resumen": "Estudiante de Economía de último ciclo con foco en análisis de riesgos y modelos estadísticos.",
+      "linkedin": "https://www.linkedin.com/in/jorge-mendoza-demo",
+      "github": null,
+      "portafolio": null,
+      "habilidades": [
+        {
+          "nombre": "Estadística",
+          "nivel": "AVANZADO"
+        },
+        {
+          "nombre": "Python",
+          "nivel": "INTERMEDIO"
+        },
+        {
+          "nombre": "Excel",
+          "nivel": "AVANZADO"
+        },
+        {
+          "nombre": "SQL",
+          "nivel": "BASICO"
+        }
+      ],
+      "experiencias": [
+        {
+          "cargo": "Asistente de investigación",
+          "organizacion": "Centro de investigación económica",
+          "inicio": "2025-03",
+          "fin": null,
+          "descripcion": "Limpieza de datos y modelos econométricos."
+        }
+      ]
+    },
+    {
+      "clave": "lucia",
+      "correo": "lucia.torres@aloe.ulima.edu.pe",
+      "nombres": "Lucía",
+      "apellidos": "Torres Gamarra",
+      "carrera": "comunicaciones",
+      "ciclo": 7,
+      "telefono": "982 999 000",
+      "distrito": "Barranco",
+      "fotoUrl": null,
+      "resumen": "Estudiante de Comunicaciones con experiencia en redacción y comunicación interna.",
+      "linkedin": null,
+      "github": null,
+      "portafolio": "https://lucia-torres.example.com",
+      "habilidades": [
+        {
+          "nombre": "Redacción",
+          "nivel": "AVANZADO"
+        },
+        {
+          "nombre": "Canva",
+          "nivel": "INTERMEDIO"
+        }
+      ],
+      "experiencias": []
+    },
+    {
+      "clave": "sebastian",
+      "correo": "sebastian.castillo@aloe.ulima.edu.pe",
+      "nombres": "Sebastián",
+      "apellidos": "Castillo Ríos",
+      "carrera": "sistemas",
+      "ciclo": 9,
+      "telefono": "981 123 456",
+      "distrito": "Magdalena del Mar",
+      "fotoUrl": "https://i.pravatar.cc/240?img=15",
+      "resumen": "Estudiante de Ingeniería de Sistemas enfocado en backend y bases de datos. Me interesa la arquitectura de software.",
+      "linkedin": "https://www.linkedin.com/in/sebastian-castillo-demo",
+      "github": "https://github.com/sebastian-castillo-demo",
+      "portafolio": null,
+      "habilidades": [
+        {
+          "nombre": "Node.js",
+          "nivel": "AVANZADO"
+        },
+        {
+          "nombre": "PostgreSQL",
+          "nivel": "INTERMEDIO"
+        },
+        {
+          "nombre": "Express",
+          "nivel": "AVANZADO"
+        },
+        {
+          "nombre": "Git",
+          "nivel": "AVANZADO"
+        },
+        {
+          "nombre": "Docker",
+          "nivel": "BASICO"
+        }
+      ],
+      "experiencias": [
+        {
+          "cargo": "Desarrollador backend practicante",
+          "organizacion": "Startup Kallpa",
+          "inicio": "2025-04",
+          "fin": "2025-09",
+          "descripcion": "APIs REST con Node.js y PostgreSQL."
+        }
+      ]
+    },
+    {
+      "clave": "fernanda",
+      "correo": "fernanda.ruiz@aloe.ulima.edu.pe",
+      "nombres": "Fernanda",
+      "apellidos": "Ruiz Delgado",
+      "carrera": "contabilidad",
+      "ciclo": 8,
+      "telefono": "980 222 333",
+      "distrito": "Jesús María",
+      "fotoUrl": null,
+      "resumen": "Estudiante de Contabilidad y Finanzas con dominio de Excel y conocimientos de SAP.",
+      "linkedin": null,
+      "github": null,
+      "portafolio": null,
+      "habilidades": [
+        {
+          "nombre": "Excel",
+          "nivel": "AVANZADO"
+        },
+        {
+          "nombre": "SAP",
+          "nivel": "BASICO"
+        }
+      ],
+      "experiencias": []
+    },
+    {
+      "clave": "matias",
+      "correo": "matias.herrera@aloe.ulima.edu.pe",
+      "nombres": "Matías",
+      "apellidos": "Herrera Silva",
+      "carrera": "industrial",
+      "ciclo": 5,
+      "telefono": null,
+      "distrito": null,
+      "fotoUrl": null,
+      "resumen": null,
+      "linkedin": null,
+      "github": null,
+      "portafolio": null,
+      "habilidades": [],
+      "experiencias": []
+    }
+  ],
+  "estudianteBloqueado": {
+    "correo": "bloqueado@aloe.ulima.edu.pe",
+    "nombres": "Luis",
+    "apellidos": "Bloqueado",
+    "carrera": "industrial",
+    "ciclo": 6
+  },
+  "convocatorias": [
+    {
+      "clave": "c1",
+      "empresa": "andes",
+      "puesto": "Practicante de Desarrollo de Software",
+      "descripcion": "Buscamos un(a) practicante de desarrollo de software que se sume a nuestro equipo en San Isidro. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "sistemas"
+      ],
+      "cicloMinimo": 7,
+      "habilidades": [
+        "JavaScript",
+        "React",
+        "SQL",
+        "Git"
+      ],
+      "modalidad": "HIBRIDO",
+      "jornada": "MEDIO_TIEMPO",
+      "distrito": "San Isidro",
+      "subvencion": 1850,
+      "duracionMeses": 6,
+      "vacantes": 2,
+      "diasParaCierre": 25,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 11
+    },
+    {
+      "clave": "c2",
+      "empresa": "andes",
+      "puesto": "Practicante de Procesos y Mejora Continua",
+      "descripcion": "Buscamos un(a) practicante de procesos y mejora continua que se sume a nuestro equipo en San Isidro. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "industrial",
+        "administracion"
+      ],
+      "cicloMinimo": 7,
+      "habilidades": [
+        "Excel",
+        "BPMN",
+        "Power BI"
+      ],
+      "modalidad": "PRESENCIAL",
+      "jornada": "TIEMPO_COMPLETO",
+      "distrito": "San Isidro",
+      "subvencion": 1700,
+      "duracionMeses": 6,
+      "vacantes": 1,
+      "diasParaCierre": 18,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 12
+    },
+    {
+      "clave": "c3",
+      "empresa": "andes",
+      "puesto": "Practicante de Analítica de Datos",
+      "descripcion": "Buscamos un(a) practicante de analítica de datos que se sume a nuestro equipo en San Isidro. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "sistemas",
+        "economia",
+        "industrial"
+      ],
+      "cicloMinimo": 8,
+      "habilidades": [
+        "Python",
+        "SQL",
+        "Power BI"
+      ],
+      "modalidad": "HIBRIDO",
+      "jornada": "TIEMPO_COMPLETO",
+      "distrito": "San Isidro",
+      "subvencion": 2000,
+      "duracionMeses": 6,
+      "vacantes": 1,
+      "diasParaCierre": 0,
+      "estado": "BORRADOR",
+      "publicadaHaceDias": null
+    },
+    {
+      "clave": "c4",
+      "empresa": "andes",
+      "puesto": "Practicante de Consultoría Junior",
+      "descripcion": "Buscamos un(a) practicante de consultoría junior que se sume a nuestro equipo en San Isidro. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "administracion",
+        "economia",
+        "industrial"
+      ],
+      "cicloMinimo": 8,
+      "habilidades": [
+        "Excel",
+        "PowerPoint"
+      ],
+      "modalidad": "PRESENCIAL",
+      "jornada": "TIEMPO_COMPLETO",
+      "distrito": "San Isidro",
+      "subvencion": 1800,
+      "duracionMeses": 6,
+      "vacantes": 2,
+      "diasParaCierre": -10,
+      "estado": "CERRADA",
+      "publicadaHaceDias": 14
+    },
+    {
+      "clave": "c5",
+      "empresa": "maritimo",
+      "puesto": "Practicante de Data Analytics",
+      "descripcion": "Buscamos un(a) practicante de data analytics que se sume a nuestro equipo en Miraflores. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "sistemas",
+        "economia"
+      ],
+      "cicloMinimo": 8,
+      "habilidades": [
+        "Python",
+        "SQL",
+        "Estadística"
+      ],
+      "modalidad": "HIBRIDO",
+      "jornada": "TIEMPO_COMPLETO",
+      "distrito": "Miraflores",
+      "subvencion": 2100,
+      "duracionMeses": 12,
+      "vacantes": 2,
+      "diasParaCierre": 12,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 15
+    },
+    {
+      "clave": "c6",
+      "empresa": "maritimo",
+      "puesto": "Practicante de Riesgos",
+      "descripcion": "Buscamos un(a) practicante de riesgos que se sume a nuestro equipo en Miraflores. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "economia",
+        "contabilidad"
+      ],
+      "cicloMinimo": 8,
+      "habilidades": [
+        "Excel",
+        "Estadística"
+      ],
+      "modalidad": "PRESENCIAL",
+      "jornada": "TIEMPO_COMPLETO",
+      "distrito": "Miraflores",
+      "subvencion": 2050,
+      "duracionMeses": 12,
+      "vacantes": 1,
+      "diasParaCierre": 30,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 16
+    },
+    {
+      "clave": "c7",
+      "empresa": "maritimo",
+      "puesto": "Practicante de Experiencia de Cliente",
+      "descripcion": "Buscamos un(a) practicante de experiencia de cliente que se sume a nuestro equipo en Miraflores. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "marketing",
+        "comunicaciones",
+        "administracion"
+      ],
+      "cicloMinimo": 6,
+      "habilidades": [
+        "Comunicación",
+        "Excel"
+      ],
+      "modalidad": "HIBRIDO",
+      "jornada": "MEDIO_TIEMPO",
+      "distrito": "Miraflores",
+      "subvencion": 1500,
+      "duracionMeses": 6,
+      "vacantes": 3,
+      "diasParaCierre": 4,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 10
+    },
+    {
+      "clave": "c8",
+      "empresa": "maritimo",
+      "puesto": "Practicante de Contabilidad",
+      "descripcion": "Buscamos un(a) practicante de contabilidad que se sume a nuestro equipo en Miraflores. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "contabilidad"
+      ],
+      "cicloMinimo": 7,
+      "habilidades": [
+        "Excel",
+        "SAP"
+      ],
+      "modalidad": "PRESENCIAL",
+      "jornada": "TIEMPO_COMPLETO",
+      "distrito": "Miraflores",
+      "subvencion": 1900,
+      "duracionMeses": 6,
+      "vacantes": 1,
+      "diasParaCierre": -3,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 11
+    },
+    {
+      "clave": "c9",
+      "empresa": "nexolink",
+      "puesto": "Practicante de Soporte TI",
+      "descripcion": "Buscamos un(a) practicante de soporte ti que se sume a nuestro equipo en San Isidro. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "sistemas"
+      ],
+      "cicloMinimo": 5,
+      "habilidades": [
+        "Redes",
+        "Windows",
+        "Atención al usuario"
+      ],
+      "modalidad": "HIBRIDO",
+      "jornada": "MEDIO_TIEMPO",
+      "distrito": "San Isidro",
+      "subvencion": 1450,
+      "duracionMeses": 6,
+      "vacantes": 2,
+      "diasParaCierre": 20,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 12
+    },
+    {
+      "clave": "c10",
+      "empresa": "nexolink",
+      "puesto": "Practicante de Operaciones de Red",
+      "descripcion": "Buscamos un(a) practicante de operaciones de red que se sume a nuestro equipo en San Isidro. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "sistemas",
+        "industrial"
+      ],
+      "cicloMinimo": 7,
+      "habilidades": [
+        "Redes",
+        "Linux"
+      ],
+      "modalidad": "PRESENCIAL",
+      "jornada": "TIEMPO_COMPLETO",
+      "distrito": "San Isidro",
+      "subvencion": 1750,
+      "duracionMeses": 6,
+      "vacantes": 1,
+      "diasParaCierre": 35,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 13
+    },
+    {
+      "clave": "c11",
+      "empresa": "vilcanota",
+      "puesto": "Practicante de Desarrollo Backend",
+      "descripcion": "Buscamos un(a) practicante de desarrollo backend que se sume a nuestro equipo en Miraflores. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "sistemas"
+      ],
+      "cicloMinimo": 7,
+      "habilidades": [
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Git"
+      ],
+      "modalidad": "HIBRIDO",
+      "jornada": "MEDIO_TIEMPO",
+      "distrito": "Miraflores",
+      "subvencion": 1900,
+      "duracionMeses": 6,
+      "vacantes": 1,
+      "diasParaCierre": 15,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 14
+    },
+    {
+      "clave": "c12",
+      "empresa": "vilcanota",
+      "puesto": "Practicante de Desarrollo Frontend",
+      "descripcion": "Buscamos un(a) practicante de desarrollo frontend que se sume a nuestro equipo en Miraflores. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "sistemas"
+      ],
+      "cicloMinimo": 6,
+      "habilidades": [
+        "React",
+        "JavaScript",
+        "CSS"
+      ],
+      "modalidad": "REMOTO",
+      "jornada": "MEDIO_TIEMPO",
+      "distrito": "Miraflores",
+      "subvencion": 1700,
+      "duracionMeses": 6,
+      "vacantes": 2,
+      "diasParaCierre": 40,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 15
+    },
+    {
+      "clave": "c13",
+      "empresa": "vilcanota",
+      "puesto": "Practicante de Diseño UX/UI",
+      "descripcion": "Buscamos un(a) practicante de diseño ux/ui que se sume a nuestro equipo en Miraflores. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "sistemas",
+        "comunicaciones",
+        "arquitectura"
+      ],
+      "cicloMinimo": 6,
+      "habilidades": [
+        "Figma",
+        "Investigación de usuarios"
+      ],
+      "modalidad": "REMOTO",
+      "jornada": "MEDIO_TIEMPO",
+      "distrito": "Miraflores",
+      "subvencion": 1600,
+      "duracionMeses": 4,
+      "vacantes": 1,
+      "diasParaCierre": 2,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 16
+    },
+    {
+      "clave": "c14",
+      "empresa": "terravista",
+      "puesto": "Practicante de Inteligencia de Negocios",
+      "descripcion": "Buscamos un(a) practicante de inteligencia de negocios que se sume a nuestro equipo en Santiago de Surco. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "industrial",
+        "sistemas",
+        "economia"
+      ],
+      "cicloMinimo": 8,
+      "habilidades": [
+        "Power BI",
+        "SQL",
+        "Excel"
+      ],
+      "modalidad": "HIBRIDO",
+      "jornada": "MEDIO_TIEMPO",
+      "distrito": "Santiago de Surco",
+      "subvencion": 1700,
+      "duracionMeses": 6,
+      "vacantes": 1,
+      "diasParaCierre": 22,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 10
+    },
+    {
+      "clave": "c15",
+      "empresa": "terravista",
+      "puesto": "Practicante de Marketing Digital",
+      "descripcion": "Buscamos un(a) practicante de marketing digital que se sume a nuestro equipo en Santiago de Surco. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "marketing",
+        "comunicaciones"
+      ],
+      "cicloMinimo": 6,
+      "habilidades": [
+        "Redes sociales",
+        "Google Analytics",
+        "Canva"
+      ],
+      "modalidad": "HIBRIDO",
+      "jornada": "MEDIO_TIEMPO",
+      "distrito": "Santiago de Surco",
+      "subvencion": 1550,
+      "duracionMeses": 6,
+      "vacantes": 2,
+      "diasParaCierre": 28,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 11
+    },
+    {
+      "clave": "c16",
+      "empresa": "terravista",
+      "puesto": "Practicante de Operaciones Logísticas",
+      "descripcion": "Buscamos un(a) practicante de operaciones logísticas que se sume a nuestro equipo en Santiago de Surco. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "industrial",
+        "administracion",
+        "negocios"
+      ],
+      "cicloMinimo": 7,
+      "habilidades": [
+        "Excel",
+        "Logística"
+      ],
+      "modalidad": "PRESENCIAL",
+      "jornada": "TIEMPO_COMPLETO",
+      "distrito": "Santiago de Surco",
+      "subvencion": 1650,
+      "duracionMeses": 6,
+      "vacantes": 2,
+      "diasParaCierre": 9,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 12
+    },
+    {
+      "clave": "c17",
+      "empresa": "illariy",
+      "puesto": "Practicante de Automatización de Procesos",
+      "descripcion": "Buscamos un(a) practicante de automatización de procesos que se sume a nuestro equipo en San Isidro. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "industrial",
+        "sistemas"
+      ],
+      "cicloMinimo": 8,
+      "habilidades": [
+        "Python",
+        "Excel",
+        "RPA"
+      ],
+      "modalidad": "HIBRIDO",
+      "jornada": "TIEMPO_COMPLETO",
+      "distrito": "San Isidro",
+      "subvencion": 2300,
+      "duracionMeses": 12,
+      "vacantes": 1,
+      "diasParaCierre": 17,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 13
+    },
+    {
+      "clave": "c18",
+      "empresa": "illariy",
+      "puesto": "Practicante Legal Corporativo",
+      "descripcion": "Buscamos un(a) practicante legal corporativo que se sume a nuestro equipo en San Isidro. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "derecho"
+      ],
+      "cicloMinimo": 9,
+      "habilidades": [
+        "Redacción jurídica",
+        "Investigación"
+      ],
+      "modalidad": "PRESENCIAL",
+      "jornada": "TIEMPO_COMPLETO",
+      "distrito": "San Isidro",
+      "subvencion": 2200,
+      "duracionMeses": 12,
+      "vacantes": 1,
+      "diasParaCierre": 26,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 14
+    },
+    {
+      "clave": "c19",
+      "empresa": "illariy",
+      "puesto": "Practicante de Seguridad y Salud Ocupacional",
+      "descripcion": "Buscamos un(a) practicante de seguridad y salud ocupacional que se sume a nuestro equipo en San Isidro. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "industrial",
+        "civil"
+      ],
+      "cicloMinimo": 8,
+      "habilidades": [
+        "Normativa SST",
+        "Excel"
+      ],
+      "modalidad": "PRESENCIAL",
+      "jornada": "TIEMPO_COMPLETO",
+      "distrito": "San Isidro",
+      "subvencion": 2100,
+      "duracionMeses": 6,
+      "vacantes": 1,
+      "diasParaCierre": -20,
+      "estado": "CERRADA",
+      "publicadaHaceDias": 15
+    },
+    {
+      "clave": "c20",
+      "empresa": "huascaran",
+      "puesto": "Practicante de Aseguramiento de Calidad",
+      "descripcion": "Buscamos un(a) practicante de aseguramiento de calidad que se sume a nuestro equipo en Jesús María. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "sistemas"
+      ],
+      "cicloMinimo": 7,
+      "habilidades": [
+        "Pruebas de software",
+        "SQL",
+        "Jira"
+      ],
+      "modalidad": "HIBRIDO",
+      "jornada": "MEDIO_TIEMPO",
+      "distrito": "Jesús María",
+      "subvencion": 1500,
+      "duracionMeses": 6,
+      "vacantes": 1,
+      "diasParaCierre": 14,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 16
+    },
+    {
+      "clave": "c21",
+      "empresa": "huascaran",
+      "puesto": "Practicante de Comunicación Interna",
+      "descripcion": "Buscamos un(a) practicante de comunicación interna que se sume a nuestro equipo en Jesús María. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "comunicaciones",
+        "psicologia"
+      ],
+      "cicloMinimo": 6,
+      "habilidades": [
+        "Redacción",
+        "Canva"
+      ],
+      "modalidad": "PRESENCIAL",
+      "jornada": "MEDIO_TIEMPO",
+      "distrito": "Jesús María",
+      "subvencion": 1300,
+      "duracionMeses": 6,
+      "vacantes": 1,
+      "diasParaCierre": 33,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 10
+    },
+    {
+      "clave": "c22",
+      "empresa": "pacifico",
+      "puesto": "Practicante de Arquitectura de Datos",
+      "descripcion": "Buscamos un(a) practicante de arquitectura de datos que se sume a nuestro equipo en La Molina. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "sistemas"
+      ],
+      "cicloMinimo": 8,
+      "habilidades": [
+        "SQL",
+        "Python",
+        "Modelado de datos"
+      ],
+      "modalidad": "HIBRIDO",
+      "jornada": "MEDIO_TIEMPO",
+      "distrito": "La Molina",
+      "subvencion": 1600,
+      "duracionMeses": 6,
+      "vacantes": 1,
+      "diasParaCierre": 5,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 11
+    },
+    {
+      "clave": "c23",
+      "empresa": "pacifico",
+      "puesto": "Practicante de Trade Marketing",
+      "descripcion": "Buscamos un(a) practicante de trade marketing que se sume a nuestro equipo en La Molina. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "marketing",
+        "administracion",
+        "negocios"
+      ],
+      "cicloMinimo": 7,
+      "habilidades": [
+        "Excel",
+        "Negociación"
+      ],
+      "modalidad": "PRESENCIAL",
+      "jornada": "TIEMPO_COMPLETO",
+      "distrito": "La Molina",
+      "subvencion": 1700,
+      "duracionMeses": 6,
+      "vacantes": 2,
+      "diasParaCierre": 21,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 12
+    },
+    {
+      "clave": "c24",
+      "empresa": "pacifico",
+      "puesto": "Practicante de Finanzas Corporativas",
+      "descripcion": "Buscamos un(a) practicante de finanzas corporativas que se sume a nuestro equipo en La Molina. Aprenderás junto a profesionales con experiencia y participarás en proyectos reales desde la primera semana.",
+      "funciones": [
+        "Apoyar al equipo en las tareas diarias del área.",
+        "Preparar reportes y documentación de avance.",
+        "Participar en reuniones de seguimiento y proponer mejoras."
+      ],
+      "carreras": [
+        "contabilidad",
+        "economia"
+      ],
+      "cicloMinimo": 8,
+      "habilidades": [
+        "Excel",
+        "Modelos financieros"
+      ],
+      "modalidad": "PRESENCIAL",
+      "jornada": "TIEMPO_COMPLETO",
+      "distrito": "La Molina",
+      "subvencion": 1950,
+      "duracionMeses": 12,
+      "vacantes": 1,
+      "diasParaCierre": 45,
+      "estado": "PUBLICADA",
+      "publicadaHaceDias": 13
+    }
+  ],
+  "postulaciones": [
+    {
+      "estudiante": "mariana",
+      "convocatoria": "c1",
+      "estados": [
+        "RECIBIDA",
+        "EN_REVISION"
+      ],
+      "haceDias": 8,
+      "mensaje": "Me interesa mucho el puesto: ya trabajé con React y SQL en proyectos personales.",
+      "nota": "Buen perfil técnico, agendar entrevista."
+    },
+    {
+      "estudiante": "mariana",
+      "convocatoria": "c5",
+      "estados": [
+        "RECIBIDA"
+      ],
+      "haceDias": 3,
+      "mensaje": null,
+      "nota": null
+    },
+    {
+      "estudiante": "mariana",
+      "convocatoria": "c11",
+      "estados": [
+        "RECIBIDA",
+        "EN_REVISION",
+        "ACEPTADA"
+      ],
+      "haceDias": 15,
+      "mensaje": "Tengo experiencia con Node.js y Express.",
+      "nota": "Excelente entrevista. Enviar oferta."
+    },
+    {
+      "estudiante": "mariana",
+      "convocatoria": "c9",
+      "estados": [
+        "RECIBIDA",
+        "DESCARTADA"
+      ],
+      "haceDias": 12,
+      "mensaje": null,
+      "nota": null
+    },
+    {
+      "estudiante": "mariana",
+      "convocatoria": "c4",
+      "estados": [
+        "RECIBIDA",
+        "RETIRADA"
+      ],
+      "haceDias": 20,
+      "mensaje": null,
+      "nota": null
+    },
+    {
+      "estudiante": "sebastian",
+      "convocatoria": "c11",
+      "estados": [
+        "RECIBIDA",
+        "EN_REVISION"
+      ],
+      "haceDias": 6,
+      "mensaje": "Trabajé en backend con Node y PostgreSQL en una startup.",
+      "nota": "Revisar repositorio de GitHub."
+    },
+    {
+      "estudiante": "sebastian",
+      "convocatoria": "c1",
+      "estados": [
+        "RECIBIDA"
+      ],
+      "haceDias": 4,
+      "mensaje": null,
+      "nota": null
+    },
+    {
+      "estudiante": "andres",
+      "convocatoria": "c1",
+      "estados": [
+        "RECIBIDA"
+      ],
+      "haceDias": 2,
+      "mensaje": null,
+      "nota": null
+    },
+    {
+      "estudiante": "andres",
+      "convocatoria": "c12",
+      "estados": [
+        "RECIBIDA"
+      ],
+      "haceDias": 1,
+      "mensaje": "Estoy aprendiendo React y me encantaría crecer con ustedes.",
+      "nota": null
+    },
+    {
+      "estudiante": "diego",
+      "convocatoria": "c2",
+      "estados": [
+        "RECIBIDA",
+        "EN_REVISION"
+      ],
+      "haceDias": 7,
+      "mensaje": null,
+      "nota": null
+    },
+    {
+      "estudiante": "diego",
+      "convocatoria": "c14",
+      "estados": [
+        "RECIBIDA"
+      ],
+      "haceDias": 5,
+      "mensaje": null,
+      "nota": null
+    },
+    {
+      "estudiante": "diego",
+      "convocatoria": "c17",
+      "estados": [
+        "RECIBIDA",
+        "EN_REVISION",
+        "DESCARTADA"
+      ],
+      "haceDias": 10,
+      "mensaje": null,
+      "nota": "No cumple el ciclo mínimo."
+    },
+    {
+      "estudiante": "jorge",
+      "convocatoria": "c5",
+      "estados": [
+        "RECIBIDA",
+        "EN_REVISION"
+      ],
+      "haceDias": 9,
+      "mensaje": "Manejo Python y estadística aplicada.",
+      "nota": null
+    },
+    {
+      "estudiante": "jorge",
+      "convocatoria": "c6",
+      "estados": [
+        "RECIBIDA"
+      ],
+      "haceDias": 2,
+      "mensaje": null,
+      "nota": null
+    },
+    {
+      "estudiante": "valeria",
+      "convocatoria": "c15",
+      "estados": [
+        "RECIBIDA",
+        "EN_REVISION",
+        "ACEPTADA"
+      ],
+      "haceDias": 14,
+      "mensaje": "Adjunto mi portafolio de campañas.",
+      "nota": null
+    },
+    {
+      "estudiante": "valeria",
+      "convocatoria": "c7",
+      "estados": [
+        "RECIBIDA"
+      ],
+      "haceDias": 3,
+      "mensaje": null,
+      "nota": null
+    },
+    {
+      "estudiante": "camila",
+      "convocatoria": "c7",
+      "estados": [
+        "RECIBIDA",
+        "EN_REVISION"
+      ],
+      "haceDias": 6,
+      "mensaje": null,
+      "nota": null
+    },
+    {
+      "estudiante": "camila",
+      "convocatoria": "c16",
+      "estados": [
+        "RECIBIDA"
+      ],
+      "haceDias": 4,
+      "mensaje": null,
+      "nota": null
+    },
+    {
+      "estudiante": "lucia",
+      "convocatoria": "c21",
+      "estados": [
+        "RECIBIDA"
+      ],
+      "haceDias": 2,
+      "mensaje": null,
+      "nota": null
+    },
+    {
+      "estudiante": "fernanda",
+      "convocatoria": "c6",
+      "estados": [
+        "RECIBIDA",
+        "DESCARTADA"
+      ],
+      "haceDias": 11,
+      "mensaje": null,
+      "nota": null
+    },
+    {
+      "estudiante": "fernanda",
+      "convocatoria": "c24",
+      "estados": [
+        "RECIBIDA"
+      ],
+      "haceDias": 1,
+      "mensaje": null,
+      "nota": null
+    }
+  ],
+  "guardadas": [
+    {
+      "estudiante": "mariana",
+      "convocatoria": "c12"
+    },
+    {
+      "estudiante": "mariana",
+      "convocatoria": "c13"
+    },
+    {
+      "estudiante": "mariana",
+      "convocatoria": "c22"
+    },
+    {
+      "estudiante": "sebastian",
+      "convocatoria": "c12"
+    },
+    {
+      "estudiante": "andres",
+      "convocatoria": "c11"
+    },
+    {
+      "estudiante": "valeria",
+      "convocatoria": "c23"
+    }
+  ]
+}

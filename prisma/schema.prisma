@@ -1,0 +1,265 @@
+// Esquema de la Bolsa de Prácticas.
+// Enfoque: backend como fuente de verdad (schema-first).
+// Flujo: editar este archivo -> npx prisma migrate dev --name <cambio> -> npx prisma generate
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─────────────────────────────────────────────────────────────
+// HU-1 · Cuenta y acceso (dueño: Diego)
+// Dueño: integrante de la HU-1. Otras historias solo LEEN estas tablas
+// (salvo HU-7, que cambia el campo "bloqueado").
+// ─────────────────────────────────────────────────────────────
+
+enum Rol {
+  ESTUDIANTE
+  EMPRESA
+  ADMIN
+}
+
+model Usuario {
+  id                   Int       @id @default(autoincrement())
+  correo               String    @unique
+  passwordHash         String    @map("password_hash")
+  rol                  Rol
+  // Bloqueo administrativo (lo activa/desactiva el admin en la HU-7)
+  bloqueado            Boolean   @default(false)
+  // Bloqueo temporal por intentos fallidos de inicio de sesión
+  intentosFallidos     Int       @default(0) @map("intentos_fallidos")
+  bloqueoTemporalHasta DateTime? @map("bloqueo_temporal_hasta") @db.Timestamptz(6)
+  creadoEn             DateTime  @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn        DateTime  @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+
+  estudiante         Estudiante?
+  empresa            Empresa?
+  tokensRecuperacion TokenRecuperacion[]
+
+  @@map("usuarios")
+}
+
+// Datos del registro de estudiante. La HU-2 agrega aquí (con su propia
+// migración y acuerdo del grupo) foto, resumen, enlaces, etc.
+model Estudiante {
+  id        Int     @id @default(autoincrement())
+  usuarioId Int     @unique @map("usuario_id")
+  nombres   String
+  apellidos String
+  carrera   String
+  ciclo     Int
+  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  // ── HU-2 · Perfil del estudiante ──
+  telefono   String?
+  distrito   String?
+  fotoUrl    String? @map("foto_url")
+  resumen    String?
+  linkedin   String?
+  github     String?
+  portafolio String?
+
+  habilidades   Habilidad[]
+  experiencias  Experiencia[]
+  guardadas     ConvocatoriaGuardada[] // HU-4
+  postulaciones Postulacion[]          // HU-5
+
+  @@map("estudiantes")
+}
+
+// Datos del registro de empresa. La HU-3 agrega aquí descripción, logo, etc.
+model Empresa {
+  id          Int     @id @default(autoincrement())
+  usuarioId   Int     @unique @map("usuario_id")
+  razonSocial String  @map("razon_social")
+  ruc         String  @unique @db.Char(11)
+  sector      String
+  tamano      String
+  telefono    String
+  usuario     Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  // ── HU-3 · Perfil institucional ──
+  descripcion String?
+  sitioWeb    String? @map("sitio_web")
+  logoUrl     String? @map("logo_url")
+  distrito    String?
+
+  convocatorias Convocatoria[]
+  notas         NotaInterna[] // HU-5
+
+  @@map("empresas")
+}
+
+// Flujo de "olvidé mi contraseña". Se guarda el hash del token, nunca el token.
+model TokenRecuperacion {
+  id        Int       @id @default(autoincrement())
+  usuarioId Int       @map("usuario_id")
+  tokenHash String    @unique @map("token_hash")
+  expiraEn  DateTime  @map("expira_en") @db.Timestamptz(6)
+  usadoEn   DateTime? @map("usado_en") @db.Timestamptz(6)
+  creadoEn  DateTime  @default(now()) @map("creado_en") @db.Timestamptz(6)
+  usuario   Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@map("tokens_recuperacion")
+}
+
+// ─────────────────────────────────────────────────────────────
+// HU-2 · Perfil del estudiante (dueño: Naomi)
+// ─────────────────────────────────────────────────────────────
+
+enum NivelHabilidad {
+  BASICO
+  INTERMEDIO
+  AVANZADO
+}
+
+model Habilidad {
+  id           Int            @id @default(autoincrement())
+  estudianteId Int            @map("estudiante_id")
+  nombre       String
+  nivel        NivelHabilidad
+  estudiante   Estudiante     @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+
+  @@unique([estudianteId, nombre])
+  @@map("habilidades")
+}
+
+model Experiencia {
+  id           Int        @id @default(autoincrement())
+  estudianteId Int        @map("estudiante_id")
+  cargo        String
+  organizacion String
+  fechaInicio  DateTime   @map("fecha_inicio") @db.Date
+  fechaFin     DateTime?  @map("fecha_fin") @db.Date // null = actualmente
+  descripcion  String?
+  estudiante   Estudiante @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+
+  @@map("experiencias")
+}
+
+// ─────────────────────────────────────────────────────────────
+// HU-3 · Empresa y convocatorias (dueña: Andrea)
+// ─────────────────────────────────────────────────────────────
+
+enum EstadoConvocatoria {
+  BORRADOR
+  PUBLICADA
+  CERRADA
+}
+
+enum Modalidad {
+  PRESENCIAL
+  HIBRIDO
+  REMOTO
+}
+
+enum Jornada {
+  MEDIO_TIEMPO
+  TIEMPO_COMPLETO
+}
+
+model Convocatoria {
+  id            Int                @id @default(autoincrement())
+  empresaId     Int                @map("empresa_id")
+  puesto        String
+  descripcion   String
+  funciones     String             // una función por línea
+  carreras      String[]           // claves de CARRERAS
+  cicloMinimo   Int                @map("ciclo_minimo")
+  habilidades   String[]
+  modalidad     Modalidad
+  jornada       Jornada
+  distrito      String
+  subvencion    Int                // soles por mes
+  duracionMeses Int                @map("duracion_meses")
+  vacantes      Int
+  fechaCierre   DateTime           @map("fecha_cierre") @db.Date
+  estado        EstadoConvocatoria @default(BORRADOR)
+  publicadaEn   DateTime?          @map("publicada_en") @db.Timestamptz(6)
+  creadoEn      DateTime           @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn DateTime           @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+
+  empresa       Empresa                @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  guardadas     ConvocatoriaGuardada[] // HU-4
+  postulaciones Postulacion[]          // HU-5
+
+  @@index([estado, fechaCierre])
+  @@map("convocatorias")
+}
+
+// ─────────────────────────────────────────────────────────────
+// HU-4 · Catálogo (dueño: Ricardo)
+// ─────────────────────────────────────────────────────────────
+
+model ConvocatoriaGuardada {
+  id             Int          @id @default(autoincrement())
+  estudianteId   Int          @map("estudiante_id")
+  convocatoriaId Int          @map("convocatoria_id")
+  creadoEn       DateTime     @default(now()) @map("creado_en") @db.Timestamptz(6)
+  estudiante     Estudiante   @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+  convocatoria   Convocatoria @relation(fields: [convocatoriaId], references: [id], onDelete: Cascade)
+
+  @@unique([estudianteId, convocatoriaId])
+  @@map("convocatorias_guardadas")
+}
+
+// ─────────────────────────────────────────────────────────────
+// HU-5 · Postulaciones (dueña: Micaela)
+// ─────────────────────────────────────────────────────────────
+
+enum EstadoPostulacion {
+  RECIBIDA
+  EN_REVISION
+  ACEPTADA
+  DESCARTADA
+  RETIRADA
+}
+
+model Postulacion {
+  id             Int               @id @default(autoincrement())
+  estudianteId   Int               @map("estudiante_id")
+  convocatoriaId Int               @map("convocatoria_id")
+  mensaje        String?
+  estado         EstadoPostulacion @default(RECIBIDA)
+  creadoEn       DateTime          @default(now()) @map("creado_en") @db.Timestamptz(6)
+  actualizadoEn  DateTime          @updatedAt @map("actualizado_en") @db.Timestamptz(6)
+
+  estudiante   Estudiante        @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+  convocatoria Convocatoria      @relation(fields: [convocatoriaId], references: [id], onDelete: Cascade)
+  historial    HistorialEstado[]
+  notas        NotaInterna[]
+
+  // No se admite postular dos veces a la misma convocatoria
+  @@unique([estudianteId, convocatoriaId])
+  @@map("postulaciones")
+}
+
+// Trazabilidad: cada cambio de estado queda registrado.
+model HistorialEstado {
+  id             Int                @id @default(autoincrement())
+  postulacionId  Int                @map("postulacion_id")
+  estadoAnterior EstadoPostulacion? @map("estado_anterior")
+  estadoNuevo    EstadoPostulacion  @map("estado_nuevo")
+  comentario     String?
+  creadoEn       DateTime           @default(now()) @map("creado_en") @db.Timestamptz(6)
+  postulacion    Postulacion        @relation(fields: [postulacionId], references: [id], onDelete: Cascade)
+
+  @@map("historial_estados")
+}
+
+// Notas internas de la empresa: el estudiante nunca las ve.
+model NotaInterna {
+  id            Int         @id @default(autoincrement())
+  postulacionId Int         @map("postulacion_id")
+  empresaId     Int         @map("empresa_id")
+  texto         String
+  creadoEn      DateTime    @default(now()) @map("creado_en") @db.Timestamptz(6)
+  postulacion   Postulacion @relation(fields: [postulacionId], references: [id], onDelete: Cascade)
+  empresa       Empresa     @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+
+  @@map("notas_internas")
+}
